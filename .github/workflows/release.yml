@@ -61,7 +61,7 @@ jobs:
         with:
           tag_name: ${{ needs.release.outputs.tag }}
 
-  update-branches:
+  bump-version:
     needs: release
     permissions:
       contents: write
@@ -69,6 +69,8 @@ jobs:
     steps:
       - name: checkout origin repo
         uses: actions/checkout@v7.0.1
+        with:
+          ref: main
 
       - name: setup rust
         uses: dtolnay/rust-toolchain@master
